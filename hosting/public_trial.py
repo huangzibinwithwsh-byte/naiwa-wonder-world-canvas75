@@ -78,6 +78,8 @@ class PublicTrial:
         headers = dict(scope.get('headers', []))
         path = scope['path']
         method = scope.get('method', 'GET')
+        if path == '/health' and scope['type'] == 'http' and method in ('GET', 'HEAD'):
+            return await PlainTextResponse('ok')(scope, receive, send)
         async def reject(status, message):
             if scope['type'] == 'websocket':
                 return await send({'type':'websocket.close','code':4403})
