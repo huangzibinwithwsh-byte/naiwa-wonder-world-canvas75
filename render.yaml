@@ -7,9 +7,4 @@ services:
     dockerfilePath: ./hosting/Dockerfile
     dockerContext: .
     autoDeployTrigger: "off"
-    healthCheckPath: /__trial/login
-    envVars:
-      - key: NAIWA_TRIAL_PASSWORD
-        sync: false
-      - key: NAIWA_SESSION_SECRET
-        generateValue: true
+    healthCheckPath: /health
