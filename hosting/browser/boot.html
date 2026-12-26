@@ -1,0 +1,47 @@
+<style>
+#nw-boot{position:fixed;z-index:2147483645;inset:0;display:grid;align-items:center;justify-items:center;background:#0b1019;color:#fff6d4;font:500 15px/1.5 system-ui,sans-serif;padding:22px;overflow:auto}
+#nw-boot article{width:min(100%,650px);text-align:left}
+#nw-boot figure{margin:0;position:relative;background:#151d2c;border-radius:22px;overflow:hidden}
+#nw-boot figure img{width:100%;height:min(53vh,435px);display:block;object-fit:cover;object-position:center 40%;animation:nw-drift 9s ease-in-out infinite alternate}
+@keyframes nw-drift{to{transform:scale(1.055) translateY(-1%)}}
+@media(prefers-reduced-motion:reduce){#nw-boot figure img{animation:none}}
+#nw-boot h2{color:#ffdc62;font-size:clamp(23px,4vw,34px);margin:22px 0 10px;letter-spacing:.06em}
+#nw-boot progress{display:block;width:100%;height:9px;background:#232e43;accent-color:#ffd858;border:none;border-radius:10px;overflow:hidden;margin:9px 0 11px}
+#nw-boot progress::-webkit-progress-bar{background:#232e43}
+#nw-boot progress::-webkit-progress-value{background:#ffd858;transition:width .24s}
+#nw-boot small{color:#acb7ce;font-size:13px}
+#nw-boot b{float:right;color:#ffda66}
+#nw-boot button{padding:9px 18px;color:#181410;background:#ffda66;border:none;border-radius:10px;margin-top:12px;font-size:15px}
+</style>
+<section id="nw-boot" role="status"><article>
+<figure><img src="/assets/openings/pose-ensemble-v1.png" alt="" fetchpriority="high"></figure>
+<h2>奶蛙奇妙世界</h2>
+<b id="nw-count"></b><span id="nw-label">正在准备游戏…</span>
+<progress max="5" value="0" aria-label="加载进度"></progress>
+<small>首次打开需要下载识别模型。点击「开始游戏」后才会请求摄像头权限。</small>
+<div><button hidden type="button">重新加载</button></div>
+</article></section>
+<script>
+(()=>{
+ const root=document.getElementById('nw-boot'),label=root.querySelector('span'),bar=root.querySelector('progress'),count=root.querySelector('b'),retry=root.querySelector('button');
+ retry.onclick=()=>location.reload();
+ const tasks=new Set();
+ const fail=()=>{label.textContent='加载未完成，请检查网络后重试';retry.hidden=false;};
+ const timeout=setTimeout(fail,90000);
+ window.nwStep=key=>{
+  tasks.add(key);bar.value=tasks.size;count.textContent=tasks.size+' / 5';
+  label.textContent=!tasks.has('hands')||!tasks.has('body')?'正在下载手部和身体模型…':!tasks.has('engine')?'正在启动本机动作识别…':'正在准备游戏画面…';
+  if(tasks.size===5){
+    clearTimeout(timeout);root.remove();window.dispatchEvent(new Event('nw-ready'));
+  }
+ };
+ const worker=new Worker('/static/pose-worker.js?v=local76');
+ worker.onerror=fail;
+ worker.onmessage=({data})=>{
+  if(data.type==='error'){fail();return;}
+  if(data.type==='loaded')window.nwStep(data.key);
+  if(data.type==='ready'){window.nwWorker=worker;window.nwStep('engine');}
+ };
+ worker.postMessage({type:'init',handsEnabled:true,lightMode:true});
+})();
+</script>
