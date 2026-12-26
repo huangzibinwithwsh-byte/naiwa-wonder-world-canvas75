@@ -1,0 +1,46 @@
+<style>
+.nw-help,.nw-settings{flex:none;color:#ebeff7;font:14px/1.55 system-ui,sans-serif;min-width:0}
+#armor-actions button{flex:1;padding:11px 12px;border:1px solid #756338;background:#242938;border-radius:10px;color:#ffe08a;font-size:15px;cursor:pointer}
+#armor-actions button:disabled{opacity:.55;cursor:default}
+.nw-help{background:#111723;border:1px solid #303748;border-radius:18px;overflow:hidden;container-type:inline-size}
+.nw-help header,.nw-help h3,.nw-help footer,.nw-help li,.nw-help h2{display:flex;align-items:center;gap:10px}
+.nw-help header{padding:16px 19px;justify-content:space-between;background:#191f2d}
+.nw-help h2,.nw-help h3,.nw-help p,.nw-help ul{margin:0;padding:0}
+.nw-help h2{font-size:19px;color:white;font-weight:750}
+.nw-help header p{margin-top:4px;color:#c9d3e7}
+.nw-help button{white-space:nowrap;padding:7px 12px;border-radius:9px;cursor:pointer;font:600 13px system-ui;color:var(--t,#ffdd77);border:1px solid #ffffff38;background:#ffffff08}
+.nw-help button:hover,.nw-help button:focus-visible{background:#ffffff18}
+.nw-help .nw-columns{display:grid;grid-template-columns:1fr 1fr}
+.nw-help section{padding:16px 18px 8px;--t:#ffda65}
+.nw-help section+section{--t:#70e6ca;border-left:1px solid #303748}
+.nw-help h3{font-size:17px;color:var(--t);letter-spacing:.02em}
+.nw-help h3 span{font:700 12px/1 system-ui;border-radius:6px;padding:5px;background:var(--t);color:#131821}
+.nw-help section>p{color:#cdd6e6;margin:6px 0 4px;min-height:3.1em}
+.nw-help li{border-top:1px solid #ffffff12;padding:10px 0;line-height:1.6;color:#b6c1d6;align-items:flex-start}
+.nw-help b{display:block;color:#f1f5fc;font-size:15px}
+.nw-help li i{color:var(--t);font-style:normal;white-space:nowrap}
+.nw-help svg,.nw-help img{width:38px;height:38px;flex:none;background:#222b3b;border-radius:11px;margin-top:3px;color:var(--t)}
+.nw-help img{object-fit:cover;background:white}
+.nw-help footer{font-size:13px;border-top:1px solid #303748;padding:11px 18px;justify-content:space-between;color:#cad4e6;--t:#70e6ca}
+.nw-help footer strong{color:#70e6ca}
+.nw-settings summary{padding:12px 16px;cursor:pointer;color:#c1ccdf;background:#171d29;border:1px solid #303748;border-radius:12px}
+body:not(.drawing-mode) .air-paint-controls,body.drawing-mode .nw-settings,body.drawing-mode .nw-help,.stage-column .stage-footer-bar{display:none}
+body.drawing-mode .air-drawing-instructions{display:none}
+@container (max-width:620px){.nw-help .nw-columns{grid-template-columns:1fr}.nw-help section+section{border-left:none;border-top:1px solid #303748}.nw-help section>p{min-height:0}.nw-help header,.nw-help footer{flex-wrap:wrap}}
+</style>
+<div class="nw-help" aria-label="新手玩法">
+<header><div><h2>第一次玩？先比个耶</h2><p>点「开始游戏」允许摄像头。倒计时结束后，让脸、双肩和手都出现在画面里。</p></div><button id="nw-listen" type="button">试听原声</button></header>
+<div class="nw-columns">
+<section><h3><span>01</span>奶家人鉴定</h3><p>开局就在这里。对着镜头做动作，听奶蛙回应你。</p><ul>
+<li><img src="/assets/images/11_victory.png" alt="剪刀手奶蛙"><div><b>解锁同框照</b>单手比耶，保持 <i>0.5 秒</i>。再试试点赞、抱臂或双手比心，收集不同的奶蛙。</div></li>
+<li><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="20" cy="10" r="4"/><path d="M15 16L7 25l7 4 6-8 6 8 7-4-8-9M20 21v-4M14 29v4m12-4v4"/><ellipse cx="20" cy="32" rx="15" ry="3" opacity=".45"/></svg><div><b>召唤奶蛙武魂</b>胸前合十，指尖朝上，保持 <i>0.6 秒</i>。等奶蛙出现，试着抬手。双手先分开，再合十解除。</div></li>
+<li><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 23h6l5-3h7q4 0 1 4l-6 1 7 1 7-5q4-1 2 3l-8 7H14l-8-2z"/><path d="M17 15q-1-4 2-6l1-3q3-4 6 0l1 3q4 4 2 6zM21 9h.1M25 9h.1"/></svg><div><b>托起掌心手办</b>用一只手握拳，<i>1.8 秒内</i>翻开手掌，掌心朝上托稳。再握拳收回。</div></li>
+</ul></section>
+<section><h3><span>02</span>奶蛙空中画布</h3><p>双掌举到头两侧，掌心朝镜头保持 <strong>0.8 秒</strong>。伸食指指向想玩的卡片，停留一下。</p><ul>
+<li><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="14" cy="24" r="7"/><circle cx="26" cy="23" r="5"/><circle cx="21" cy="11" r="4" stroke-dasharray="3 2"/><path d="M6 33H34"/></svg><div><b>画圈合成奶蛙</b>食指画个闭合圈，停一下让球落下。张掌推球，让同级球相撞，合成更大的奶蛙。</div></li>
+<li><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M11 26l3-8L27 5q3-1 6 5L20 23zM24 9l5 5M6 32q4-5 11-2t15-2"/></svg><div><b>奶蛙自由绘画</b>单指画，双指擦。张掌 <i>1.2 秒</i>打开工具栏，指向颜色后捏合确认，再张掌关闭。</div></li>
+<li><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M5 13h8l3-4h8l3 4h8v18H5z"/><circle cx="20" cy="22" r="6"/><path d="M29 17h3"/></svg><div><b>奶蛙大头贴</b>食指选款式，再选相框。拇指和食指捏成 <i>OK</i>，其余三指展开。每次倒计时拍一张，拍满四张可保存整版。</div></li>
+</ul></section>
+</div>
+<footer><p><strong>怎么返回？</strong> 在画布上半部单手向右挥，退一步。双拳举在胸前约 0.8 秒，回到鉴定。</p><button id="nw-draw" type="button">手动进入画布 →</button></footer>
+</div>

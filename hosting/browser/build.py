@@ -103,8 +103,12 @@ html=html.replace('</head>',"""<link rel="icon" type="image/png" href="/static/n
 </head>""")
 html=re.sub(r'<script type="module".+?</script>\s*<script type="module".+?</script>','<script type="module" src="/static/game.js?v=local76"></script>',html)
 assert 'game.js?v=local76' in html
+from upgrade import upgrade
+html=upgrade(change,src,web,html)
+change('live-camera.js',[('local76','local77')])
 (site/'index.html').write_text(html)
 (web/'entry.js').write_text("import './app.js';import './armor-stage.js';")
 subprocess.run([sys.argv[3],str(web/'entry.js'),'--bundle','--format=esm','--minify','--outfile='+str(web/'game.js')],check=True)
+if '--test' in sys.argv:sys.exit(0)
 for path in web.glob('*.js'):
  if path.name not in ('game.js','pose-worker.js'):path.unlink()
