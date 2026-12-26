@@ -17,7 +17,15 @@ with tempfile.TemporaryFile() as f:
    elif path.startswith('web/') and p.suffix in ('.css','.js'):
     (web/p.name).write_bytes(z.read(path))
   html=z.read('web/index.html').decode()
-for name in ('runtime.js','rules.js','recognition.js','parameters.js','naiwa-76.png'):
+effects=site/'assets/effects'
+# Decode the original VP9 alpha at build time. The renderer uses at most
+# 3.55s of intro + 0.95s of particles at 2x speed. Keep a 0.55s guard.
+subprocess.run(['ffmpeg','-nostdin','-loglevel','error','-y','-c:v','libvpx-vp9',
+ '-i',str(effects/'soul-ring-surround.webm'),'-filter_complex',
+ '[0:v]split[fg][m];[fg]format=yuv420p[color];[m]alphaextract,scale=in_range=full:out_range=tv,format=yuv420p[mask];[color][mask]vstack',
+ '-t','6.0','-an','-c:v','libx264','-crf','10','-preset','veryfast','-threads','4',
+ '-pix_fmt','yuv420p','-movflags','+faststart',str(effects/'ring-planes-78.mp4')],check=True)
+for name in ('runtime.js','rules.js','recognition.js','parameters.js','naiwa-76.png','ring-frame.js'):
  shutil.copyfile(src/name,web/name)
 def change(file,edits,pre=''):
  path=web/file
@@ -105,7 +113,7 @@ html=re.sub(r'<script type="module".+?</script>\s*<script type="module".+?</scri
 assert 'game.js?v=local76' in html
 from upgrade import upgrade
 html=upgrade(change,src,web,html)
-change('live-camera.js',[('local76','local77')])
+change('live-camera.js',[('local76','local78')])
 (site/'index.html').write_text(html)
 (web/'entry.js').write_text("import './app.js';import './armor-stage.js';")
 subprocess.run([sys.argv[3],str(web/'entry.js'),'--bundle','--format=esm','--minify','--outfile='+str(web/'game.js')],check=True)

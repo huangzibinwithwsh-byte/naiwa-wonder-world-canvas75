@@ -2,6 +2,7 @@ FROM node:22-alpine AS tools
 RUN npm install --prefix /tools esbuild@0.28.1 --no-audit --no-fund
 
 FROM python:3.12-alpine AS builder
+RUN apk add --no-cache ffmpeg
 WORKDIR /work
 COPY --from=tools /tools/node_modules/esbuild/bin/esbuild /usr/local/bin/esbuild
 COPY game.part* /archive/

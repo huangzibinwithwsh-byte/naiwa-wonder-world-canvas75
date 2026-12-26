@@ -62,6 +62,15 @@ def upgrade(change,src,web,html):
     // 游戏开始 / 停止超大主控按钮"""),
  ])
  change('soul-ring.js',[
+  ('this.metadata=metadata;',"""metadata={...metadata,video:'/assets/effects/ring-planes-78.mp4'};
+    this.metadata=metadata;"""),
+  ('  maskFor(packet){',"""  frame(){
+    return ringFrame(this.video,this.metadata.width,this.metadata.height);
+  }
+  maskFor(packet){"""),
+  ('let source=this.dissolve.source(this.video,progress);',"""const frame=this.frame();
+    if(!frame){for(const c of this.canvases)c.hidden=true;return;}
+    let source=this.dissolve.source(frame,progress);"""),
   ('this.video.currentTime=0;',"""const startAt=Math.min(this.metadata.redReadyMs??3550,(now-this.clockStart)*(this.metadata.playbackRate??1))/1000;
       this.video.currentTime=startAt;"""),
   ("this.video.preload='auto';this.video.src=metadata.video;", "this.video.preload='auto';"),
@@ -84,6 +93,17 @@ def upgrade(change,src,web,html):
       return;
     }
     const ratio=Math.min(dpr,1.5);""")
+ ])
+ change('soul-ring.js',[],"import {ringFrame} from './ring-frame.js';\n")
+ change('palm-stage.js',[
+  ("const source=this.ring.dissolve.source(this.ring.video,phase.dissolve);","""const frame=this.ring.frame();
+    if(!frame){this.ringMesh.visible=this.ringGlow.visible=false;return true;}
+    // The red ring rotates in 3D on a still frame. Reuse its uploaded texture.
+    const refresh=phase.dissolve>0||!this.ring.video.paused||this.ring.video.seeking||this.stillTime!==this.ring.video.currentTime;
+    if(refresh){
+    this.stillTime=this.ring.video.paused&&!this.ring.video.seeking&&!phase.dissolve?this.ring.video.currentTime:null;
+    const source=this.ring.dissolve.source(frame,phase.dissolve);"""),
+  ('this.ringTexture.needsUpdate=true;', 'this.ringTexture.needsUpdate=true;\n    }'),
  ])
  change('armor-stage.js',[
   ("const sequenceActive=requested&&Boolean(ringEffect?.ready)&&!ringEffect?.error;","const sequenceActive=requested&&Boolean(sequence);"),
@@ -129,4 +149,4 @@ def upgrade(change,src,web,html):
  html=html.replace(actions,'').replace(marker,actions+(src/'guide.html').read_text()+marker)
  html=html.replace('<div class="armor-controls"','<details class="nw-settings"><summary>摄像头设置与识别检查</summary><div class="armor-controls"')
  html=html.replace('<!-- 舞台底部轻量提示条 -->','</details><!-- 舞台底部轻量提示条 -->')
- return html.replace('local76','local77')
+ return html.replace('local76','local78')
